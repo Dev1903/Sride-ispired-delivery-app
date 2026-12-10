@@ -1,9 +1,7 @@
 import { useState } from 'react'
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile } from 'firebase/auth'
-import { firebaseAuth } from '../firebase/firebaseClient.js'
-import Icon from './Icon.jsx'
+import Icon from '@/shared/ui/Icon.jsx'
 
-function AuthModal({ onClose, onSuccess }) {
+function AuthModal({ client, onClose, onSuccess }) {
   const [mode, setMode] = useState('signin')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -17,15 +15,24 @@ function AuthModal({ onClose, onSuccess }) {
     const password = form.get('password').toString()
     try {
       if (mode === 'signup') {
-        const credential = await createUserWithEmailAndPassword(firebaseAuth, email, password)
-        const displayName = form.get('name').toString().trim()
-        if (displayName) await updateProfile(credential.user, { displayName })
+        const { data, error: authError } = await client.auth.signUp({
+          email,
+          password,
+          options: { data: { display_name: form.get('name').toString().trim() } },
+        })
+        if (authError) throw authError
+        if (!data.session) {
+          setError('Check your email to confirm the account, then sign in here.')
+          setMode('signin')
+          return
+        }
       } else {
-        await signInWithEmailAndPassword(firebaseAuth, email, password)
+        const { error: authError } = await client.auth.signInWithPassword({ email, password })
+        if (authError) throw authError
       }
       onSuccess()
     } catch (authError) {
-      setError(authError.message.replace('Firebase: ', '').replace(/\s*\(auth\/[^)]+\)\.?/, ''))
+      setError(authError.message)
     } finally {
       setBusy(false)
     }

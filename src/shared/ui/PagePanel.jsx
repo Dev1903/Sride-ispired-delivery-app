@@ -1,4 +1,4 @@
-import Icon from "./Icon.jsx";
+import Icon from "@/shared/ui/Icon.jsx";
 
 function PagePanel({ kicker, title, copy, action, onAction, children }) {
   return (
