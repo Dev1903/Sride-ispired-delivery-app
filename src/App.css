@@ -2677,3 +2677,156 @@ body::-webkit-scrollbar-button:vertical:end:increment {
     .pwa-actions { right: max(12px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); left: max(12px, env(safe-area-inset-left)); }
     .pwa-update-card { width: 100%; }
 }
+
+/* Keep every dialog above the mobile sidebar/header and usable on short screens. */
+.modal-backdrop,
+.requester-details-backdrop,
+.traveller-profile-backdrop,
+.delivery-prompt-backdrop,
+.app-confirm-backdrop {
+    z-index: 20000;
+}
+
+.modal-backdrop,
+.requester-details-backdrop,
+.traveller-profile-backdrop {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.modal,
+.requester-details-dialog,
+.traveller-profile-dialog {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+}
+
+.modal {
+    max-height: calc(100dvh - 36px);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.modal form,
+.modal label,
+.form-row,
+.fee-calculator-note {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.modal input,
+.modal select,
+.modal textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+
+@media (max-width: 760px) {
+    .modal-backdrop {
+        align-items: center;
+        justify-items: center;
+        padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    }
+
+    .modal {
+        width: 100%;
+        max-width: 520px;
+        max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+        margin: auto 0;
+        padding: 52px 18px 18px;
+        border-radius: 14px;
+    }
+
+    .modal-close {
+        position: sticky;
+        z-index: 2;
+        top: 0;
+        float: right;
+        margin: -39px -5px 11px 0;
+    }
+
+    .modal h2 {
+        clear: both;
+        padding-right: 0;
+        font-size: 20px;
+        line-height: 1.25;
+        overflow-wrap: anywhere;
+    }
+
+    .modal > p {
+        line-height: 1.5;
+    }
+
+    .modal form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .modal form > label,
+    .form-row label {
+        min-width: 0;
+        font-size: 12px;
+    }
+
+    .modal input,
+    .modal select,
+    .modal textarea {
+        min-height: 44px;
+        padding-inline: 11px;
+        font-size: 16px;
+    }
+
+    .modal input[type="date"],
+    .modal input[type="time"],
+    .modal input[type="datetime-local"] {
+        min-width: 0;
+        padding-inline: 8px;
+    }
+
+    .modal .modal-submit {
+        min-height: 48px;
+        padding: 12px;
+        white-space: normal;
+        line-height: 1.35;
+    }
+
+    .requester-details-backdrop,
+    .traveller-profile-backdrop {
+        align-items: center;
+        padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(12px, env(safe-area-inset-left));
+    }
+
+    .requester-details-dialog {
+        max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    .traveller-profile-dialog {
+        width: min(100%, 360px);
+        max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 24px);
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 380px) {
+    .modal {
+        padding-inline: 14px;
+    }
+
+    .modal .form-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .modal-close {
+        margin-right: -2px;
+    }
+}
