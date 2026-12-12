@@ -1,4 +1,5 @@
 const geocodeUrl = 'https://api.mapbox.com/search/geocode/v6/forward'
+const osmGeocodeUrl = 'https://photon.komoot.io/api/'
 const directionsUrl = 'https://api.mapbox.com/directions/v5/mapbox/driving'
 
 function requireToken(token) {
@@ -6,6 +7,29 @@ function requireToken(token) {
 }
 
 export async function geocodeAddress(value, token) {
+  try {
+    const osmUrl = new URL(osmGeocodeUrl)
+    osmUrl.searchParams.set('q', value)
+    osmUrl.searchParams.set('lang', 'en')
+    osmUrl.searchParams.set('limit', '1')
+    const osmResponse = await fetch(osmUrl)
+    const osmResult = await osmResponse.json()
+    const osmFeature = osmResult.features?.[0]
+    if (osmResponse.ok && osmFeature?.geometry?.coordinates?.length === 2) {
+      const properties = osmFeature.properties || {}
+      const area = properties.city || properties.locality || properties.district || properties.county || properties.state || value
+      const street = [properties.housenumber, properties.street].filter(Boolean).join(' ')
+      return {
+        coordinates: osmFeature.geometry.coordinates,
+        label: [properties.name, street, area, properties.state, properties.postcode, properties.country]
+          .filter((part, index, parts) => part && parts.indexOf(part) === index).join(', ') || value,
+        area,
+        source: 'OpenStreetMap',
+      }
+    }
+  } catch {
+    // Fall through to Mapbox address geocoding if the OSM search service is unavailable.
+  }
   requireToken(token)
   const url = new URL(geocodeUrl)
   url.searchParams.set('q', value)

@@ -1549,11 +1549,11 @@ function App() {
                 <>
                   <label>
                     Starting point
-                    <LocationAutocomplete name="from" defaultValue={journey.from} placeholder="Search origin" token={mapboxToken} required />
+                    <LocationAutocomplete name="from" defaultValue={journey.from} placeholder="Search origin" token={mapboxToken} required currentLocation={currentLocation} />
                   </label>
                   <label>
                     Destination
-                    <LocationAutocomplete name="to" defaultValue={journey.to} placeholder="Search destination" token={mapboxToken} required />
+                    <LocationAutocomplete name="to" defaultValue={journey.to} placeholder="Search destination" token={mapboxToken} required currentLocation={currentLocation} />
                   </label>
                   <div className="form-row">
                     <label>
@@ -1597,11 +1597,11 @@ function App() {
                   <div className="form-row">
                     <label>
                       Pickup location
-                      <LocationAutocomplete name="from" placeholder="Where can they collect it?" defaultValue={editingRequest?.from || ""} token={mapboxToken} required onSelect={(place) => chooseFeeLocation("pickup", place)} />
+                      <LocationAutocomplete name="from" placeholder="Where can they collect it?" defaultValue={editingRequest?.from || ""} token={mapboxToken} required currentLocation={currentLocation} onSelect={(place) => chooseFeeLocation("pickup", place)} />
                     </label>
                     <label>
                       Delivery location
-                      <LocationAutocomplete name="to" placeholder="Where should it go?" defaultValue={editingRequest?.to || ""} token={mapboxToken} required onSelect={(place) => chooseFeeLocation("delivery", place)} />
+                      <LocationAutocomplete name="to" placeholder="Where should it go?" defaultValue={editingRequest?.to || ""} token={mapboxToken} required currentLocation={currentLocation} onSelect={(place) => chooseFeeLocation("delivery", place)} />
                     </label>
                   </div>
                   <div className="form-row">

@@ -3321,11 +3321,46 @@
 
 .location-autocomplete {
     position: relative;
+    display: grid;
+    gap: 3px;
+    width: 100%;
+    min-width: 0;
+}
+
+.location-input-wrap {
+    position: relative;
     width: 100%
 }
 
-.location-autocomplete>input:first-child {
+.location-input-wrap>input:first-child {
     width: 100%
+}
+
+.location-selection-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 7px;
+    padding: 5px 2px 1px;
+}
+
+.location-selection-tools small {
+    min-width: 0;
+    color: #817b89;
+    font-size: 8px;
+    line-height: 1.35;
+}
+
+.location-selection-tools button {
+    flex: none;
+    padding: 3px 5px;
+    border: 0;
+    background: transparent;
+    color: #6552c5;
+    font: inherit;
+    font-size: 8px;
+    font-weight: 700;
+    cursor: pointer;
 }
 
 .location-suggestions {
@@ -6549,4 +6584,183 @@ body::-webkit-scrollbar-button:vertical:end:increment {
     .modal-close {
         margin-right: -2px;
     }
+}
+
+.location-autocomplete {
+    position: relative;
+    min-width: 0;
+}
+
+.location-pin-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+    margin-top: 5px;
+    padding: 5px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #6552c5;
+    font: inherit;
+    font-size: 9px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.location-pin-toggle:hover,
+.location-pin-toggle[aria-expanded="true"] {
+    background: #f2effb;
+}
+
+.location-suggestion-attribution {
+    padding: 7px 9px 5px;
+    border-top: 1px solid #eeeaf0;
+    color: #918b99;
+    font-size: 8px;
+}
+
+.location-search-empty {
+    position: absolute;
+    z-index: 120;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    padding: 9px 10px;
+    border: 1px solid #e5e0eb;
+    border-radius: 7px;
+    background: #fff;
+    color: #777180;
+    box-shadow: 0 10px 28px #211b3020;
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+.location-pin-picker {
+    position: absolute;
+    z-index: 130;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    display: grid;
+    gap: 7px;
+    padding: 9px;
+    border: 1px solid #e5e0eb;
+    border-radius: 9px;
+    background: #fff;
+    box-shadow: 0 12px 32px #211b3025;
+}
+
+.location-pin-picker > p,
+.location-pin-picker > small {
+    margin: 0;
+    color: #777180;
+    font-size: 9px;
+    line-height: 1.4;
+}
+
+.location-pin-picker-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.location-pin-picker-heading button,
+.location-pin-expanded-header button {
+    flex: 0 0 auto;
+    min-height: 34px;
+    padding: 6px 11px;
+    border: 1px solid #e5e0eb;
+    border-radius: 7px;
+    background: #fff;
+    color: #6552c5;
+    font: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.location-pin-expanded-backdrop {
+    position: fixed;
+    z-index: 30000;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+    background: #17131dcc;
+    backdrop-filter: blur(3px);
+}
+
+.location-pin-expanded-dialog {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    gap: 12px;
+    width: min(1100px, 100%);
+    height: min(900px, 100%);
+    min-height: 0;
+    padding: 16px;
+    overflow: hidden;
+    border: 1px solid #e5e0eb;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 24px 80px #0005;
+}
+
+.location-pin-expanded-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.location-pin-expanded-header strong { color: #29243a; font-size: 16px; }
+.location-pin-expanded-header p { margin: 4px 0 0; color: #777180; font-size: 12px; }
+.location-pin-expanded-dialog .location-pin-map,
+.location-pin-expanded-dialog .location-pin-map-loading { height: 100%; min-height: 0; }
+
+.location-pin-map,
+.location-pin-map-loading {
+    width: 100%;
+    height: 230px;
+    min-height: 230px;
+    border-radius: 6px;
+}
+
+.location-pin-map-loading {
+    display: grid;
+    place-items: center;
+    background: #f4f1fa;
+    color: #6f6685;
+    font-size: 10px;
+}
+
+.theme-dark .location-pin-toggle { color: #c5b9ff; }
+.theme-dark .location-pin-toggle:hover,
+.theme-dark .location-pin-toggle[aria-expanded="true"] { background: #302b40; }
+.theme-dark .location-suggestion-attribution { border-color: #393443; color: #aaa5b5; }
+.theme-dark .location-selection-tools small { color: #aaa5b5; }
+.theme-dark .location-selection-tools button { color: #c5b9ff; }
+.theme-dark .location-search-empty { border-color: #4a4454; background: #211f2a; color: #aaa5b5; }
+.theme-dark .location-pin-picker { border-color: #4a4454; background: #211f2a; box-shadow: 0 12px 32px #0007; }
+.theme-dark .location-pin-picker > p,
+.theme-dark .location-pin-picker > small { color: #aaa5b5; }
+.theme-dark .location-pin-map-loading { background: #302c3c; color: #d2c9ec; }
+.theme-dark .location-pin-picker-heading button,
+.theme-dark .location-pin-expanded-header button { border-color: #4a4454; background: #302c3c; color: #c5b9ff; }
+.theme-dark .location-pin-expanded-dialog { border-color: #4a4454; background: #211f2a; }
+.theme-dark .location-pin-expanded-header strong { color: #f4f0fb; }
+.theme-dark .location-pin-expanded-header p { color: #aaa5b5; }
+
+@media (max-width: 760px) {
+    .location-pin-toggle { min-height: 40px; font-size: 11px; }
+    .location-pin-picker { left: -4px; right: -4px; padding: 7px; }
+    .location-pin-map,
+    .location-pin-map-loading { height: 215px; min-height: 215px; }
+    .location-pin-expanded-dialog { gap: 9px; padding: 10px; border-radius: 10px; }
+    .location-pin-expanded-header { align-items: flex-start; }
+    .location-pin-expanded-header p { max-width: 42ch; font-size: 10px; line-height: 1.4; }
+    .location-pin-expanded-header button { min-height: 38px; }
 }
